@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love 🌹</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 22px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+    }
+    .countdown, .message {
+      display: none;
+      font-size: 22px;
+      color: #800020;
+    }
+    .countdown {
+      font-size: 60px;
+    }
+    .rose {
+      position: absolute;
+      font-size: 30px;
+      animation: float 4s infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+<body>
+
+<button id="btn">Click Me 💖</button>
+<div class="countdown" id="countdown"></div>
+
+<div class="message" id="message">
+  🌹 <b>Happy Rose Day, my love</b> 🌹<br><br>
+  Just like a rose makes everything around it prettier,<br>
+  you make my world brighter just by being in it.<br><br>
+  Every smile of yours feels like a fresh bloom in my life.<br><br>
+  Forever grateful for you, today and always 💕✨
+</div>
+
+<script>
+  const btn = document.getElementById("btn");
+  const countdown = document.getElementById("countdown");
+  const message = document.getElementById("message");
+
+  btn.onclick = () => {
+    btn.style.display = "none";
+    countdown.style.display = "block";
+    let t = 3;
+    countdown.innerText = t;
+    const timer = setInterval(() => {
+      t--;
+      countdown.innerText = t;
+      if (t === 0) {
+        clearInterval(timer);
+        countdown.style.display = "none";
+        message.style.display = "block";
+        for (let i = 0; i < 20; i++) {
+          const r = document.createElement("div");
+          r.className = "rose";
+          r.innerText = "🌹";
+          r.style.left = Math.random() * 100 + "vw";
+          document.body.appendChild(r);
+        }
+      }
+    }, 1000);
+  };
+</script>
+
+</body>
+</html>
